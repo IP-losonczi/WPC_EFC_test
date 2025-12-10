@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using System.IO;
 using WPF_EFC.Models;
 
 namespace WPF_EFC.Data {
@@ -13,9 +15,24 @@ namespace WPF_EFC.Data {
         public DbSet<OrderDetail> OrderDetails { get; set; } = null;
         
 
-        //Itt van a Connectiuon string ami nagyon rossz helyen van itt!!!!!
+        
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) {
-            optionsBuilder.UseSqlServer(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ContosoPizza-Part1;Integrated Security=True;");
+            //Itt van a Connectiuon string ami nagyon rossz helyen van itt, csak fejlesztéshez jó!!!!!
+            // optionsBuilder.UseSqlServer(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ContosoPizza-Part1;Integrated Security=True;");
+
+            //Connection string olvasása json fájlból
+            if(!optionsBuilder.IsConfigured) {
+                // config fájl betöltése
+                IConfigurationRoot configuration = new ConfigurationBuilder()
+                    .SetBasePath(Directory.GetCurrentDirectory())
+                    .AddJsonFile("appsettings.json")
+                    .Build();
+
+                var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+                optionsBuilder.UseSqlServer(connectionString);
+            }
+
         }
 
     }
