@@ -12,8 +12,11 @@ namespace WPF_EFC.ViewModels {
         [RelayCommand]
         internal void newPizza() {
             Info += "|";
-            newPizzaWindow w = new newPizzaWindow();
-            w.Show();
+            newPizzaWindow w = new newPizzaWindow();            
+            w.ShowDialog();
+            Info = w.DialogResult?.ToString();
+
+            
         }
 
     }

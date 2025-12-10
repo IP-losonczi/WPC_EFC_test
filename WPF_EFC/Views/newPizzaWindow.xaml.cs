@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using WPF_EFC.ViewModels;
 
 namespace WPF_EFC.Views {
     /// <summary>
@@ -17,6 +18,16 @@ namespace WPF_EFC.Views {
     public partial class newPizzaWindow : Window {
         public newPizzaWindow() {
             InitializeComponent();
+
+            var vm = new NewPizzaWindow_VM();
+
+            vm.CloseDialog = delegate (bool? result)
+            {
+                this.DialogResult = result;
+            };
+
+            this.DataContext = vm;
+
         }
     }
 }

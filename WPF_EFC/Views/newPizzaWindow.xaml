@@ -5,8 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_EFC.Views"
         mc:Ignorable="d"
-        Title="newPizzaWindow" Height="450" Width="800">
-    <Grid>
-        <TextBlock Text="Új pizza ablak"/>
-    </Grid>
+        Title="Új pizza" Height="150" Width="300">
+    <StackPanel Margin="20">
+        <TextBox Text="Név:"/>
+        <TextBlock Text="{Binding Name, Mode=TwoWay}"/>
+        <TextBox Text="Ár:"/>
+        <TextBlock Text="{Binding Price, Mode=TwoWay}"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,5,0">
+            <Button Content="OK" Width="100" Command="{Binding OkClickCommand}"/>
+            <Button Content="Mégse" Width="100" Command="{Binding CancelClickCommand}"/>
+        </StackPanel>
+    </StackPanel>
 </Window>
