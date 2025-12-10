@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WPF_EFC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4e8d07798084ae88b53a472b3f457c2464a40e5a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0fde3cd80af31b09beab05375adb635013370322")]
 [assembly: System.Reflection.AssemblyProductAttribute("WPF_EFC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WPF_EFC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
