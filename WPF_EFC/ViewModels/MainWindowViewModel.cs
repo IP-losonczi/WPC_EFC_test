@@ -9,6 +9,8 @@ using WPF_EFC.Views;
 namespace WPF_EFC.ViewModels {
     partial class MainWindowViewModel : ObservableObject {
 
+        [ObservableProperty]
+        private bool hasSelectedPizza;
         
         [ObservableProperty]
         private bool hasPizza;

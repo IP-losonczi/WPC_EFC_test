@@ -24,7 +24,19 @@
                 </StackPanel.Resources>
                 <WrapPanel Orientation="Horizontal" >
                     <Button Content="Új Pizza" Command="{Binding newPizzaCommand}"/>
-                    <Button Content="Frissit" Command="{Binding refreshDataCommand}"/>
+                    <Button Content="Betölt" Command="{Binding refreshDataCommand}"/>
+                    <Button Content="Mentés" Command="{Binding saveChangesCommand}"/>
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal"  Visibility="{Binding HasSelectedPizza, Converter={StaticResource BoolToVis}}">
+                    <WrapPanel.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Width" Value="100"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </WrapPanel.Resources>
+                    <TextBox Text="ID" Width="50" TextAlignment="Right"/>
+                    <TextBlock Text="Name"/>
+                    <TextBlock Text="Price"/>
                 </WrapPanel>
                 <DataGrid ItemsSource="{Binding Pizzas}" AutoGenerateColumns="True"
                               AutoGeneratingColumn="PizzaGridColen"
