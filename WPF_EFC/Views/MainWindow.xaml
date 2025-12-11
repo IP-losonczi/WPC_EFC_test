@@ -6,32 +6,32 @@
         xmlns:local="clr-namespace:WPF_EFC"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="20"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="20"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="20"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="20"/>
-        </Grid.RowDefinitions>
-        
-        <!--Row1-->
-        <Button Grid.Row="1" Grid.Column="1" Content="Új Pizza"
-                Width="80" Height="40" Command="{Binding newPizzaCommand}"/>
-        <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding Info}"/>
-        
 
-    </Grid>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <TabControl>
+        <TabItem Header="Pizzák" FontSize="18">
+            <StackPanel>
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="0,0,5,0"/>
+                        <Setter Property="Width" Value="150"/>
+                        <Setter Property="Height" Value="40"/>
+                        <Setter Property="FontSize" Value="18"/>
+                    </Style>
+                </StackPanel.Resources>
+                <WrapPanel Orientation="Horizontal" >
+                    <Button Content="Új Pizza" Command="{Binding newPizzaCommand}"/>
+                    <Button Content="Frissit" Command="{Binding refreshDataCommand}"/>
+                </WrapPanel>
+                <DataGrid ItemsSource="{Binding Pizzas}" AutoGenerateColumns="True"
+                              AutoGeneratingColumn="PizzaGridColen"
+                              Visibility="{Binding HasPizza, Converter={StaticResource BoolToVis}}"/>
+
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+
 </Window>

@@ -212,3 +212,4 @@ C:\__PI\_sourceCodes\c#-jatszós\WPF_EFC\WPF_EFC\bin\Debug\net10.0-windows7.0\Mi
 C:\__PI\_sourceCodes\c#-jatszós\WPF_EFC\WPF_EFC\bin\Debug\net10.0-windows7.0\appsettings.json
 C:\__PI\_sourceCodes\c#-jatszós\WPF_EFC\WPF_EFC\obj\Debug\net10.0-windows7.0\Views\newPizzaWindow.g.cs
 C:\__PI\_sourceCodes\c#-jatszós\WPF_EFC\WPF_EFC\obj\Debug\net10.0-windows7.0\Views\newPizzaWindow.baml
+C:\__PI\_sourceCodes\c#-jatszós\WPF_EFC\WPF_EFC\obj\Debug\net10.0-windows7.0\WPF_EFC.sourcelink.json

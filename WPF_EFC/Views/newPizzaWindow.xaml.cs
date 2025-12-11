@@ -21,8 +21,7 @@ namespace WPF_EFC.Views {
 
             var vm = new NewPizzaWindow_VM();
 
-            vm.CloseDialog = delegate (bool? result)
-            {
+            vm.CloseDialog = delegate (bool? result) {
                 this.DialogResult = result;
             };
 

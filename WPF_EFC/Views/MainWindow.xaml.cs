@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 using WPF_EFC.ViewModels;
 
 namespace WPF_EFC
@@ -12,6 +13,16 @@ namespace WPF_EFC
         {
             InitializeComponent();
             this.DataContext = new MainWindowViewModel();
+        }
+
+        private void PizzaGridColen(object sender, DataGridAutoGeneratingColumnEventArgs e) {
+            if (e.PropertyName == "Name") {
+                e.Column.Header = "Név";
+            }
+            if(e.PropertyName == "Price") {
+                e.Column.Header = "Ár";
+            }
+
         }
     }
 }
