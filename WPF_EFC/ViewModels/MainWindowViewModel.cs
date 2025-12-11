@@ -59,7 +59,12 @@ namespace WPF_EFC.ViewModels {
 
         }
 
-        
+        [RelayCommand]
+        internal void saveChanges() {
+            using(var cotext = new ContosoPizzaContext()) {
+               // var products = ContextBoundObject.
+            }
+        }
     }
 
 }
