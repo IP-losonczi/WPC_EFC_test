@@ -23,8 +23,6 @@ namespace WPF_EFC.ViewModels {
             Info = pizza.ToString();
         }
 
-
-
         [ObservableProperty]
         private bool hasPizza;
 
@@ -77,7 +75,17 @@ namespace WPF_EFC.ViewModels {
         [RelayCommand]
         internal void saveChanges() {
             using(var cotext = new ContosoPizzaContext()) {
-               // var products = ContextBoundObject.
+                using (var context = new ContosoPizzaContext()) {
+                    var selection = from x in context.Products
+                                     where x.Id == SelectedPizza.Id
+                                     select x;
+                    var pizzaToMod = selection.FirstOrDefault();
+                    pizzaToMod.Name = SelectedPizza.Name;
+                    pizzaToMod.Price = SelectedPizza.Price;
+
+                    context.SaveChanges();
+
+                }
             }
         }
     }
