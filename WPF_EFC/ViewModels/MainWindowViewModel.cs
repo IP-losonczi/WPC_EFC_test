@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Diagnostics.Eventing.Reader;
 using System.Windows.Controls;
 using WPF_EFC.Data;
 using WPF_EFC.Models;
@@ -11,7 +12,19 @@ namespace WPF_EFC.ViewModels {
 
         [ObservableProperty]
         private bool hasSelectedPizza;
-        
+
+        [ObservableProperty]
+        private Product selectedPizza;
+
+        partial void OnSelectedPizzaChanged(Product pizza) {
+            //az MVVM toolkit létrehoz egy ilyen nevű eseményt a prop deklarációja miatt.
+            //Ezt csak ki kell egészíteni itt, hogy triggerelje a HasSelectPizza propot.
+            HasSelectedPizza = (pizza != null) ? true : false;
+            Info = pizza.ToString();
+        }
+
+
+
         [ObservableProperty]
         private bool hasPizza;
 

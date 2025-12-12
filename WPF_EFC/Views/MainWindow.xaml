@@ -25,22 +25,26 @@
                 <WrapPanel Orientation="Horizontal" >
                     <Button Content="Új Pizza" Command="{Binding newPizzaCommand}"/>
                     <Button Content="Betölt" Command="{Binding refreshDataCommand}"/>
-                    <Button Content="Mentés" Command="{Binding saveChangesCommand}"/>
+                    <TextBlock Text="{Binding Info}"/>
                 </WrapPanel>
-                <WrapPanel Orientation="Horizontal"  Visibility="{Binding HasSelectedPizza, Converter={StaticResource BoolToVis}}">
-                    <WrapPanel.Resources>
+                <WrapPanel Orientation="Horizontal" Height="40" Visibility="{Binding HasSelectedPizza, Converter={StaticResource BoolToVis}}">
+                    <!--<WrapPanel.Resources>
                         <Style TargetType="TextBlock">
                             <Setter Property="Width" Value="100"/>
+                            <Setter Property="Height" Value="40"/>
                             <Setter Property="TextAlignment" Value="Center"/>
                         </Style>
-                    </WrapPanel.Resources>
-                    <TextBox Text="ID" Width="50" TextAlignment="Right"/>
-                    <TextBlock Text="Name"/>
-                    <TextBlock Text="Price"/>
+                    </WrapPanel.Resources>-->
+                    <TextBlock Text="{Binding SelectedPizza.Id, Mode=OneWay}" Width="30" Margin="0,0,10,0" VerticalAlignment="Stretch" TextAlignment="Center"/>
+                    <TextBox Text="{Binding SelectedPizza.Name, Mode=OneWay}" Width="200" Margin="0,0,10,0" VerticalAlignment="Stretch" TextAlignment="Center"/>
+                    <TextBox Text="{Binding SelectedPizza.Price, Mode=OneWay}" Width="200" Margin="0,0,10,0" VerticalAlignment="Stretch" TextAlignment="Center"/>
+                    <Button Content="Mentés" Height="30" Command="{Binding saveChangesCommand}" 
+                            VerticalAlignment="Stretch"/>
                 </WrapPanel>
-                <DataGrid ItemsSource="{Binding Pizzas}" AutoGenerateColumns="True"
-                              AutoGeneratingColumn="PizzaGridColen"
-                              Visibility="{Binding HasPizza, Converter={StaticResource BoolToVis}}"/>
+                <DataGrid ItemsSource="{Binding Pizzas}" AutoGenerateColumns="True" IsReadOnly="True"
+                          AutoGeneratingColumn="PizzaGridColen" SelectedItem="{Binding SelectedPizza, Mode=OneWayToSource}"
+                          Visibility="{Binding HasPizza, Converter={StaticResource BoolToVis}}"
+                />
 
             </StackPanel>
         </TabItem>

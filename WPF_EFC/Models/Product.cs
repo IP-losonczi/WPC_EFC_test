@@ -11,7 +11,9 @@ namespace WPF_EFC.Models {
         public decimal Price { get; set; }
 
 
-
+        public override string ToString() {
+            return $"{Id}_{Name}_{Price}";
+        }
 
     }
 }
